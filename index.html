@@ -41,7 +41,7 @@ const MY_TELEGRAM = "Snsjsjvn";
 <body>
 <main>
 <header>для тебя ♡ <span class="cursor" aria-hidden="true"></span></header>
-<button id="musicToggle" type="button" aria-pressed="false">♫ Звук</button>
+<button id="musicToggle" type="button" aria-pressed="false"></button>
 <audio id="music" src="music.mp3" preload="auto" loop></audio>
 <div class="scene"><canvas id="bouquet" width="900" height="900" role="img" aria-label="Вращающийся трёхмерный букет розовых тюльпанов из символов"></canvas></div>
 <div id="invite" aria-live="polite">
@@ -204,7 +204,7 @@ answer.addEventListener('click',()=>{
  question.textContent='Напиши мне, если хочешь узнать, кто я';
  if(MY_TELEGRAM){
   const link=document.createElement('a');link.textContent='Написать мне';
-  link.href='https://t.me/'+MY_TELEGRAM.replace(/^@/,'')+'?text='+encodeURIComponent('Хочу узнать, кто ты ♡');
+  link.href='https://t.me/'+MY_TELEGRAM.replace(/^@/,'')+'?text='+encodeURIComponent('кто ты воин???');
   link.onclick=e=>{const app=window.Telegram?.WebApp;if(app?.initData){e.preventDefault();app.openTelegramLink(link.href)}};
   answer.replaceWith(link);
  }else{answer.hidden=true;answer.disabled=true}
