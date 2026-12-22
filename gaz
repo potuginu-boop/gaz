@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Для тебя 🌷</title>
+<script>
+const username = "Snsjsjvn";
+</script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#6b2039;background:radial-gradient(ellipse at 50% 40%,#fffdf3 5%,#fff2eb 51%,#ffdae0);text-align:center;font-family:system-ui,sans-serif}
+main{height:100vh;height:100dvh;min-height:320px;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);overflow:hidden}
+header{display:flex;align-items:center;gap:14px;text-transform:uppercase;letter-spacing:4px;font-size:11px;font-weight:600;color:#aa4961}
+header:before,header:after{content:'';height:1px;width:42px;background:#d88b96}
+canvas{width:min(100vw,57vh,510px);width:min(100vw,57dvh,510px);aspect-ratio:1;transform:translateY(17%);transition:transform 1s;touch-action:manipulation}
+section{max-width:96vw;opacity:0;visibility:hidden;transform:translateY(18px);transition:all .8s .15s}
+.show canvas,.show section{transform:none}
+.show section{max-width:96vw;opacity:1;visibility:visible}
+h1{font:italic 500 clamp(30px,min(11.5vw,6.6vh),60px)/1.15 Georgia,serif;letter-spacing:-.04em;margin:0 0 min(3vh,24px)}
+button,a{font:600 17px system-ui;color:white;border:0;border-radius:50px;background:linear-gradient(115deg,#e54868,#c51f50);padding:14px 36px;min-width:175px;box-shadow:0 8px 22px #bb264834;cursor:pointer;text-decoration:none;display:inline-block}
+button:active,a:active{transform:scale(.96)}
+small{display:block;font-size:16px;max-width:90vw}
+@media(max-height:490px){canvas{width:48dvh}button,a{padding:10px 24px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script async src="https://telegram.org/js/telegram-web-app.js?65" onload="Telegram.WebApp.ready();Telegram.WebApp.expand()"></script>
+</head>
+<body>
+<main>
+<header>Для тебя</header>
+<canvas width="1000" height="1000" aria-label="Букет розовых тюльпанов с атласным бантом"></canvas>
+<section><h1>Пошли гулять?</h1><button>Давай! &nbsp;♡</button></section>
+</main>
+<script>
+const c=document.querySelector('canvas'),g=c.getContext('2d'),main=document.querySelector('main');
+g.scale(2,2);
+const {sin,cos,PI}=Math, reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function fill(d,color){g.fillStyle=color;g.fill(new Path2D(d))}
+function grad(x,y,u,v,...colors){let l=g.createLinearGradient(x,y,u,v);colors.forEach((s,i)=>l.addColorStop(i/(colors.length-1),s));return l}
+function tulip(h){
+ const p=(s,l)=>'hsl('+h+',88%,'+l+'%)';
+ fill('M-34 -55 Q-28 -87 -10 -83 Q-2 -99 9 -85 Q29 -91 34 -57 L22 -15 L-22 -14Z',grad(0,-95,0,-15,p(1,88),p(1,49),p(1,32)));
+ fill('M2 0 C-47 -5 -37 -60 -32 -83 C-28 -90 -20 -73 -7 -68 Q28 -52 20 -14Z',grad(-36,-45,15,-32,'#ffe7df',p(1,73),p(1,52),p(1,40)));
+ fill('M0 0 C-39 -8 -9 -60 14 -70 Q28 -78 32 -85 C40 -65 44 -1 0 0',grad(-14,-54,38,-24,'#fff2e6',p(1,78),p(1,62),p(1,45)));
+ fill('M-26 -73 Q-37 -25 -10 -10 Q-31 -37 -26 -73 M27 -71 Q6 -48 3 -23 Q9 -47 27 -71','#ffffff47');
+ fill('M-21 -10 Q0 11 26 -15 Q3 15 -21 -10','#6e552e45')
+}
+function flower({x,z,y,h},i){
+ g.save();g.translate(250,332);
+ const a=Math.atan2(x,332-y),d=Math.hypot(x,332-y);
+ g.rotate(a);
+ g.strokeStyle=grad(-6,0,6,0,'#274f38','#89ad58','#477740');g.lineWidth=11;g.beginPath();g.moveTo(0,98);g.lineTo(0,-d-4);g.stroke();
+ for(let side of [-1,1]){
+ g.save();g.scale(side,1);g.rotate(.06*sin(i*3));g.scale(.86,(d+15+side*22)/208);
+ fill('M0 13 Q-15 -125 70 -208 C39 -120 85 -87 0 13',grad(0,-90,65,-80,'#254e38','#719e54','#b1ca6d'));
+ fill('M0 13 Q41 -79 70 -208 Q20 -53 0 13','#e0ef9b88');g.restore()}
+ g.translate(0,-d);let s=.91+z*.09;g.scale(s,s);tulip(h);g.restore()
+}
+function ribbon(){
+ g.save();g.translate(250,327);
+ for(let k of [-1,1]){
+ g.save();g.scale(k,1);g.rotate(k*.09);
+ fill('M0 0 C45 18 22 104 100 110 L76 121 L81 143 C14 131 43 57 0 10Z',grad(24,22,69,137,'#8e143c','#ee5672','#ff96a1','#b72149','#ff7286'));
+ fill('M0 0 C27 -38 99 -62 93 -10 Q88 25 0 10',grad(65,-40,72,15,'#ffb5af','#ef4166','#ac0d3d','#ff8392'));
+ fill('M5 5 Q64 -18 88 -10 Q83 17 5 5',grad(10,0,90,0,'#800f30','#b71743','#760b30'));
+ fill('M8 -3 Q47 -36 79 -30 Q49 -29 8 -3','#ffccbf99');g.restore()}
+ fill('M-14 -12 Q0 -18 14 -11 L12 13 Q0 18 -13 12Z',grad(-14,-10,13,9,'#b61744','#ff999b','#e1325b','#9c1135'));g.restore()
+}
+function heart(x,y,s,r){
+ g.save();g.translate(x,y);g.rotate(r);g.scale(s,s);
+ fill('M0 10 C-23 -4 -6 -16 0 -6 C6 -16 23 -4 0 10',grad(-5,-9,6,8,'#ffacac','#ee4868'));g.restore()
+}
+let start=performance.now(),yes=-1;
+function frame(now){
+ let t=(now-start)/1000,f=reduced?1:Math.min(1,t/3.6),angle=2*PI*(1-(1-f)**1.65)+(reduced?0:.1*sin(t*1.6));
+ g.clearRect(0,0,500,500);
+ for(let i=0;i<16;i++){
+ let a=i*PI/8+.24,x=250+222*cos(a),y=242+223*sin(a)+(reduced?0:6*sin(t+i));
+ if(i%4===0)heart(x,y,.76+i*.036,.4*sin(i+1));
+ else{g.save();g.translate(x,y);let s=.7+.31*sin(i+(reduced?0:t*2));g.scale(s,s);fill('M0 -13 Q1 -1 9 0 Q1 1 0 13 Q-1 1 -9 0 Q-1 -1 0 -13','#e7ac65');g.restore()}}
+ let buds=[{x:0,z:0,y:117,h:346}];
+ for(let i=0;i<10;i++){
+ let outer=i>=4,a=angle+(outer?(i-4)*PI/3+.21:i*PI/2+.63),r=outer?121:67;
+ buds.push({x:r*cos(a),z:r*sin(a)/121,y:(outer?196:149)+38*sin(a)+7*cos(i*4),h:[351,334,5,344,343,355,331,3,347,337][i]})}
+ buds.forEach((b,i)=>b.id=i);buds.sort((a,b)=>a.z-b.z).forEach(b=>flower(b,b.id));ribbon();
+ if(t>2.95||reduced)main.classList.add('show');
+ if(yes>=0&&!reduced){let q=(now-yes)/2100;if(q<1){
+ g.globalAlpha=1-q;for(let i=0;i<32;i++)heart(250+q*310*sin(i*7),403-q*(340+150*cos(i*3)),.55+i%5*.21,sin(i+q*5));g.globalAlpha=1}}
+ if(!reduced)requestAnimationFrame(frame)
+}
+frame(start);
+document.querySelector('button').onclick=()=>{
+ yes=performance.now();
+ document.querySelector('h1').textContent='Ура, договорились!';
+ let el=document.createElement(username?'a':'small');
+ el.textContent=username?'Написать мне ♡':'Напиши мне, когда тебе удобно ♡';
+ if(username){
+ el.href='https://t.me/'+username.replace(/^@/,'')+'?text='+encodeURIComponent('Давай гулять! 🌷 Когда встретимся?');
+ el.onclick=e=>{const tg=window.Telegram?.WebApp;if(tg?.initData&&tg.isVersionAtLeast('6.1')){e.preventDefault();tg.openTelegramLink(el.href)}}}
+ document.querySelector('button').replaceWith(el)
+}
+</script>
+</body></html>
